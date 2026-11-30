@@ -1,0 +1,202 @@
+/* datum-convert — Astryx Swiss technical reference sheet.
+   Tokens per spec; iridescent accent used ONLY on the active category
+   tab indicator and the primary converted-output readout frame. */
+:root {
+  --bg-canvas: #F7F7F5;
+  --bg-surface: #FFFFFF;
+  --text-primary: #141413;
+  --text-secondary: #686762;
+  --border-subtle: #E4E3DE;
+  --accent: linear-gradient(90deg, #93C5FD, #C4B5FD, #FBCFE8);
+  --radius: 8px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.page { max-width: 960px; margin: 0 auto; padding: var(--space-4) var(--space-2) 64px; }
+
+/* PageHeader */
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.page-header h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.subtitle { margin: 4px 0 0; color: var(--text-secondary); font-weight: 400; }
+.precision { display: flex; align-items: center; gap: var(--space-1); font-weight: 500; color: var(--text-secondary); }
+select, input[type="search"], input[type="text"] {
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+}
+select:focus-visible, input:focus-visible, button:focus-visible {
+  outline: 2px solid #93C5FD;
+  outline-offset: 1px;
+}
+
+/* ControlBar */
+.control-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  position: relative;
+}
+.tab:hover { background: var(--bg-surface); color: var(--text-primary); }
+.tab[aria-selected="true"] { color: var(--text-primary); background: var(--bg-surface); }
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+#search { margin-left: auto; width: 200px; }
+
+/* Converter card */
+.converter-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  margin-top: var(--space-3);
+}
+.convert-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto 1fr 1.4fr;
+  gap: var(--space-2);
+  align-items: end;
+}
+.field label { display: block; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px; }
+.field label .hint { font-weight: 400; }
+.field input, .field select { width: 100%; font-weight: 600; font-variant-numeric: tabular-nums; }
+.field-error { margin: 8px 0 0; color: #B91C1C; font-weight: 500; }
+.swap {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  border-radius: var(--radius);
+  width: 40px; height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-bottom: 1px;
+}
+.swap:hover { background: var(--bg-surface); }
+.output-field .result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  position: relative;
+}
+.output-field .result::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 10px;
+  padding: 2px;
+  background: var(--accent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.formula { margin: 8px 0 0; color: var(--text-secondary); font-weight: 400; font-variant-numeric: tabular-nums; }
+.copied { margin: 8px 0 0; color: var(--text-secondary); font-weight: 500; }
+
+/* DataTable */
+.table-section { margin-top: var(--space-4); }
+.table-section h2, .history-section h2 { font-size: 16px; font-weight: 600; margin: 0 0 var(--space-1); }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.data-table th, .data-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 400;
+}
+.data-table th { font-weight: 500; color: var(--text-secondary); }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.data-table td.num { font-weight: 500; }
+.data-table tr.is-source td { font-weight: 600; }
+
+/* History */
+.history-section { margin-top: var(--space-4); }
+.history-strip { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+.history-chip {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.history-chip:hover { border-color: var(--text-secondary); }
+.history-empty { color: var(--text-secondary); margin: 0; }
+
+.page-footer { margin-top: var(--space-4); color: var(--text-secondary); border-top: 1px solid var(--border-subtle); padding-top: var(--space-2); }
+
+@media (max-width: 720px) {
+  .convert-row { grid-template-columns: 1fr 1fr; }
+  .swap { grid-column: 1 / -1; justify-self: center; }
+  .output-field { grid-column: 1 / -1; }
+  #search { width: 100%; margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>datum-convert — Precision Unit Converter</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1>datum-convert</h1>
+        <p class="subtitle">Precision offline unit converter — six categories, live multi-unit readout.</p>
+      </div>
+      <label class="precision">
+        <span>Precision</span>
+        <select id="precision" aria-label="Decimal precision">
+          <option value="2">2 decimals</option>
+          <option value="4" selected>4 decimals</option>
+          <option value="6">6 decimals</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="control-bar" role="tablist" aria-label="Unit categories">
+      <div class="tabs" id="tabs"></div>
+      <input id="search" type="search" placeholder="Filter units…" aria-label="Filter units" autocomplete="off">
+    </div>
+
+    <section class="converter-card" aria-label="Converter">
+      <div class="convert-row">
+        <div class="field">
+          <label for="source-value">Value</label>
+          <input id="source-value" type="text" inputmode="decimal" value="1" autocomplete="off" spellcheck="false">
+          <p class="field-error" id="value-error" hidden>Enter a valid number.</p>
+        </div>
+        <div class="field">
+          <label for="source-unit">From</label>
+          <select id="source-unit"></select>
+        </div>
+        <button id="swap" class="swap" type="button" title="Swap units (Alt+S)" aria-label="Swap source and target units">⇄</button>
+        <div class="field">
+          <label for="target-unit">To</label>
+          <select id="target-unit"></select>
+        </div>
+        <div class="field output-field">
+          <label>Result <span class="hint">— click to copy</span></label>
+          <button id="result" class="result" type="button" title="Click to copy result">—</button>
+          <p class="formula" id="formula">—</p>
+        </div>
+      </div>
+      <p class="copied" id="copied" hidden>Copied to clipboard.</p>
+    </section>
+
+    <section class="table-section" aria-label="All units in category">
+      <h2 id="table-title">All units in category</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Unit</th><th>Symbol</th><th class="num">Value</th><th class="num">Factor (base unit)</th></tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </section>
+
+    <section class="history-section" aria-label="Recent conversions">
+      <h2>Recent</h2>
+      <div class="history-strip" id="history"></div>
+      <p class="history-empty" id="history-empty">No conversions yet — your last 10 appear here.</p>
+    </section>
+
+    <footer class="page-footer">
+      <p>Offline. No data leaves your browser. Factors are exact SI definitions where defined; temperature uses the affine °C/°F/K transforms.</p>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
