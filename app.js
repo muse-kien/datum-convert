@@ -1,14 +1,6 @@
 // datum-convert UI — wires the converter card, live table and history
 // to the pure logic in logic.js. All conversion math lives in logic.js.
-import {
-  CATEGORIES,
-  CATEGORY_IDS,
-  convertUnit,
-  convertToAllInCategory,
-  formatQuantity,
-  getFormulaLabel,
-  pushHistory,
-} from './logic.js';
+const { CATEGORIES, CATEGORY_IDS, convertUnit, convertToAllInCategory, formatQuantity, getFormulaLabel, pushHistory } = window.DatumConvert;
 
 const HISTORY_KEY = 'datum-convert:history:v1';
 

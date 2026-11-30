@@ -1,13 +1,7 @@
 // datum-convert tests — run with: node test.mjs  (Node 24, no dependencies)
-import {
-  CATEGORIES,
-  CATEGORY_IDS,
-  convertUnit,
-  convertToAllInCategory,
-  formatQuantity,
-  getFormulaLabel,
-  pushHistory,
-} from './logic.js';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { CATEGORIES, CATEGORY_IDS, convertUnit, convertToAllInCategory, formatQuantity, getFormulaLabel, pushHistory } = require('./logic.js');
 
 let passed = 0;
 let failed = 0;

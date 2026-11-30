@@ -1,8 +1,19 @@
+/* datum-convert — pure logic. Shared by the browser UI (classic script, exposes window.DatumConvert) and the Node tests (CommonJS require). No dependencies. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.DatumConvert = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
 // datum-convert — pure conversion logic (ESM, no DOM, no storage).
 // All factors are exact where the SI definitions are exact; temperature
 // uses the affine transforms C <-> F <-> K. Usable in Node and the browser.
 
-export const CATEGORIES = {
+const CATEGORIES = {
   length: {
     label: 'Length',
     base: 'm',
@@ -81,7 +92,7 @@ export const CATEGORIES = {
   },
 };
 
-export const CATEGORY_IDS = Object.keys(CATEGORIES);
+const CATEGORY_IDS = Object.keys(CATEGORIES);
 
 function findUnit(category, unitId) {
   const cat = CATEGORIES[category];
@@ -117,7 +128,7 @@ function fromCelsius(celsius, to) {
  * uses the affine C <-> F <-> K transforms. Throws on cross-category
  * mismatch, unknown units, or non-finite input.
  */
-export function convertUnit(value, fromUnit, toUnit, category) {
+function convertUnit(value, fromUnit, toUnit, category) {
   assertFiniteNumber(value);
   const cat = CATEGORIES[category];
   if (!cat) throw new Error(`Unknown category: ${category}`);
@@ -131,7 +142,7 @@ export function convertUnit(value, fromUnit, toUnit, category) {
 }
 
 /** Convert a value into every unit of its category, live reference table. */
-export function convertToAllInCategory(value, fromUnit, category) {
+function convertToAllInCategory(value, fromUnit, category) {
   assertFiniteNumber(value);
   const cat = CATEGORIES[category];
   if (!cat) throw new Error(`Unknown category: ${category}`);
@@ -151,7 +162,7 @@ function formatFactor(factor) {
 }
 
 /** Human-readable exact factor or temperature equation for a pair. */
-export function getFormulaLabel(fromUnit, toUnit, category) {
+function getFormulaLabel(fromUnit, toUnit, category) {
   const cat = CATEGORIES[category];
   if (!cat) throw new Error(`Unknown category: ${category}`);
   const from = findUnit(category, fromUnit);
@@ -173,7 +184,7 @@ export function getFormulaLabel(fromUnit, toUnit, category) {
  * Format a quantity: fixed decimals, no "-0" artifacts, clean exponential
  * notation for |v| < 1e-6 (non-zero) or |v| >= 1e12.
  */
-export function formatQuantity(value, decimals = 4) {
+function formatQuantity(value, decimals = 4) {
   if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
   if (value === 0) return (0).toFixed(decimals);
   const abs = Math.abs(value);
@@ -185,7 +196,7 @@ export function formatQuantity(value, decimals = 4) {
 }
 
 /** Append a conversion to history: dedupe consecutive identical entries, cap at maxItems. */
-export function pushHistory(history, entry, maxItems = 10) {
+function pushHistory(history, entry, maxItems = 10) {
   const list = Array.isArray(history) ? [...history] : [];
   const last = list[0];
   const same =
@@ -197,3 +208,6 @@ export function pushHistory(history, entry, maxItems = 10) {
   if (!same) list.unshift({ ...entry });
   return list.slice(0, maxItems);
 }
+
+  return { CATEGORIES, CATEGORY_IDS, convertUnit, convertToAllInCategory, getFormulaLabel, formatQuantity, pushHistory };
+});
